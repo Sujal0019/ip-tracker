@@ -4,10 +4,7 @@ export default function handler(req, res) {
     req.socket?.remoteAddress ||
     "Unknown";
 
-  console.log("Visitor IP:", ip);
+  console.log(JSON.stringify({ visitor_ip: ip }));
 
-  res.status(200).json({
-    ip: ip,
-    time: new Date().toISOString()
-  });
+  res.status(200).json({ ip });
 }
